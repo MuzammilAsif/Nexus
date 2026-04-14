@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./Assets/style/style.css">
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="nav-logo">NEX<span>US</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Games</a></li>
+    <li><a href="#top-rated">Charts</a></li>
+    <li><a href="#">Community</a></li>
+    <li><a href="#">News</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-search-btn" onclick="toggleSearch()">⌕ Search</button>
+    <button class="wishlist-btn" id="wishlist-btn" title="Wishlist">
+      ♡
+      <span class="wishlist-count" id="wishlist-count" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Search Overlay -->
+<div id="search-overlay">
+  <div class="search-input-wrap">
+    <span class="s-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH GAMES..." oninput="handleSearch(this.value)" autocomplete="off">
+    <button class="search-close" onclick="toggleSearch()">✕</button>
+  </div>
+  <div id="search-results"></div>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-content" id="hero-content">
+    <div class="hero-badge">Featured Game</div>
+    <h1 class="hero-title" id="hero-title">Loading...</h1>
+    <div class="hero-meta">
+      <div class="hero-rating" id="hero-rating"></div>
+      <div class="hero-genre" id="hero-genre"></div>
+    </div>
+    <p class="hero-description" id="hero-desc"></p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="hero-explore" onclick="heroExplore()">Explore Game</button>
+      <button class="btn-ghost" onclick="scrollToGames()">⬇ Browse All</button>
+    </div>
+  </div>
+  <div class="hero-indicators" id="hero-indicators"></div>
+</section>
+
+<!-- Stats Bar -->
+<div id="stats-bar">
+  <div class="stat-item"><span class="stat-num">2,400+</span><span class="stat-label">Games Listed</span></div>
+  <div class="stat-item"><span class="stat-num">98K</span><span class="stat-label">Reviews</span></div>
+  <div class="stat-item"><span class="stat-num">4.8M</span><span class="stat-label">Players</span></div>
+  <div class="stat-item"><span class="stat-num">150+</span><span class="stat-label">Genres</span></div>
+</div>
+
+<!-- Categories / Game Grid -->
+<main>
+<section id="categories">
+  <div class="section-header">
+    <h2 class="section-title" data-num="// DISCOVER">Game <span class="hl">Library</span></h2>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="setCategory('popular', this)">
+      <span class="tab-icon"></span> Most Popular
+    </button>
+    <button class="cat-tab" onclick="setCategory('new', this)">
+      <span class="tab-icon"></span> New Releases
+    </button>
+    <button class="cat-tab" onclick="setCategory('upcoming', this)">
+      <span class="tab-icon"></span> Upcoming
+    </button>
+  </div>
+  <div class="game-grid" id="game-grid"></div>
+</section>
+
+<!-- Top Rated + Featured -->
+<section id="top-rated" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04);">
+  <div class="two-col">
+    <div>
+      <div class="section-header">
+        <h2 class="section-title" data-num="// CHARTS">Top <span class="hl">Rated</span></h2>
+      </div>
+      <div class="top-rated-list" id="top-rated-list"></div>
+    </div>
+    <div>
+      <div class="section-header">
+        <h2 class="section-title" data-num="// SPOTLIGHT">Featured <span class="hl">Picks</span></h2>
+      </div>
+      <div id="featured-picks"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Newsletter -->
+<section id="newsletter">
+  <h2 class="nl-title">Stay in the <span style="color:var(--accent)">Loop</span></h2>
+  <p class="nl-sub">Get notified about new releases, reviews, and exclusive deals.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="your@email.com">
+    <button onclick="subscribeNewsletter()">Subscribe</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">NEXUS</div>
+  <ul class="footer-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Support</a></li>
+    <li><a href="#">API</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 NEXUS Gaming Hub. All rights reserved.</p>
+</footer>
+
+<!-- Game Detail Modal -->
+<div id="game-modal">
+  <div class="modal-inner" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-banner-wrap">
+      <img src="" alt="" class="modal-banner" id="modal-banner" style="width:100%;object-fit:cover;aspect-ratio:21/9;">
+    </div>
+    <div class="modal-body">
+      <div class="modal-header">
+        <div class="modal-cover"><img id="modal-cover" src="" alt=""></div>
+        <div class="modal-info">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-tags" id="modal-tags"></div>
+          <div class="modal-score-row">
+            <div class="score-badge" id="modal-score"></div>
+            <div>
+              <div class="star-bar" id="modal-stars"></div>
+              <div class="score-detail" id="modal-review-count"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-details-grid" id="modal-details"></div>
+      <div class="modal-actions">
+        <button class="btn-trailer" id="btn-trailer" onclick="openTrailer()">▶ Watch Trailer</button>
+        <a class="btn-steam" id="btn-steam" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on Steam
+        </a>
+      </div>
+      <div class="screenshots" id="modal-screenshots"></div>
+      <div class="reviews-section" id="modal-reviews"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Trailer Modal -->
+<div id="trailer-modal">
+  <div class="trailer-inner">
+    <button class="trailer-close" onclick="closeTrailer()">✕ Close</button>
+    <iframe class="trailer-frame" id="trailer-frame" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<script src="./Assets/script/script.js"></script>
+</body>
+</html>
